@@ -346,7 +346,6 @@ form.addEventListener("submit", async e => {
     firma: true, versionTexto: "2026-12-23",
     contactoAporte: $("aporte").checked
   };
-  let confirmar = false;
   bloquear(true);
   try {
     if (CONFIG.endpoint) {
@@ -360,14 +359,13 @@ form.addEventListener("submit", async e => {
       }
       if (r.status === 429) { avisoForm("Hay muchas firmas seguidas desde esta conexión. Probá de nuevo en una hora."); return; }
       if (!r.ok) throw new Error(r.status);
-      confirmar = (await r.json()).confirmar;
     } else {
       const l = leer();
       if (l.some(x => x.correo === firma.correo)) { err("correo", "Ya hay una firma con este correo."); $("correo").focus(); return; }
       guardar([...l, firma]);
     }
-    $("okT").textContent = confirmar ? "Falta un paso: confirmá tu correo" : CONFIG.endpoint ? "Tu firma quedó registrada" : "Firma de prueba guardada";
-    $("okP").textContent = "Gracias, " + firma.nombre + ". " + (confirmar ? "Te mandamos un mensaje a " + firma.correo + " con un enlace para confirmar tu firma. Puede tardar un rato; revisá también el correo no deseado. " : "") + (firma.contactoAporte ? "También anotamos que querés que te contactemos si avanza la propuesta del nuevo nombre." : "Compartir la petición con otros ditellianos ayuda a que tenga más peso.");
+    $("okT").textContent = CONFIG.endpoint ? "Tu firma quedó registrada" : "Firma de prueba guardada";
+    $("okP").textContent = "Gracias, " + firma.nombre + ". " + "Te vamos a mantener al tanto. " + (firma.contactoAporte ? "También anotamos que querés que te contactemos si avanza la propuesta del nuevo nombre." : "Compartir la petición con otros ditellianos ayuda a que tenga más peso.");
     form.hidden = true; $("ok").hidden = false; $("ok").focus();
   } catch {
     avisoForm("No pudimos registrar tu firma. Tus datos siguen en el formulario: probá de nuevo en unos minutos.");
