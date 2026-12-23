@@ -116,6 +116,8 @@ th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)
 .acts .alt{background:var(--wash);color:var(--ink)}
 .movil{display:none}
 @media(max-width:860px){.movil{display:block;margin-top:20px}.movil .btn{width:100%}.movil .fine{margin:12px 0 0}.hero .wrap,.letter,form,.next{grid-template-columns:minmax(0,1fr);gap:32px}.hero,section{padding:44px 0}}
+.top .corto{display:none}
+@media(max-width:860px){.top{padding:9px 0}.top .wrap{flex-wrap:nowrap;align-items:baseline;gap:12px;white-space:nowrap}.top strong,.top span{font-size:clamp(11px,3.4vw,14px)}.top .largo{display:none}.top .corto{display:inline}}
 @media(max-width:640px){.facts{display:none}}
 @media(max-width:480px){.seg{grid-template-columns:1fr}.seg span{min-height:48px}.row{grid-template-columns:1fr}.panel{padding:22px 18px}.wrap{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -130,7 +132,8 @@ th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)
 
 <header class="top"><div class="wrap">
   <strong>Petición por el aula P101</strong>
-  <span>Iniciativa independiente. Este no es un sitio de la Universidad Torcuato Di Tella.</span>
+  <span class="largo">Iniciativa independiente. Este no es un sitio de la Universidad Torcuato Di Tella.</span>
+  <span class="corto">No es un sitio de la UTDT</span>
 </div></header>
 
 <main>
