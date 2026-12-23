@@ -114,7 +114,8 @@ th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 .acts .btn{background:var(--board);color:#fff;padding:10px 18px}
 .acts .alt{background:var(--wash);color:var(--ink)}
-@media(max-width:860px){.hero .wrap,.letter,form,.next{grid-template-columns:minmax(0,1fr);gap:32px}.hero,section{padding:44px 0}}
+.movil{display:none}
+@media(max-width:860px){.movil{display:block;margin-top:20px}.movil .btn{width:100%}.movil .fine{margin:12px 0 0}.hero .wrap,.letter,form,.next{grid-template-columns:minmax(0,1fr);gap:32px}.hero,section{padding:44px 0}}
 @media(max-width:640px){.facts{display:none}}
 @media(max-width:480px){.seg{grid-template-columns:1fr}.seg span{min-height:48px}.row{grid-template-columns:1fr}.panel{padding:22px 18px}.wrap{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -211,6 +212,11 @@ th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)
         <label class="c"><input type="checkbox" id="firma" name="firma" aria-describedby="e-firma"><span>Leí el texto completo, estoy de acuerdo y declaro que mis datos son verdaderos.</span></label>
         <p class="e" id="e-firma" style="margin:-6px 0 14px"></p>
       </div>
+      <div class="send movil">
+        <p class="e" data-eform role="alert"></p>
+        <button class="btn" data-enviar type="submit">Firmar la petición</button>
+        <p class="fine">Al firmar aceptás que usemos tus datos para esta petición, como explicamos en <a href="#privacidad">Tus datos personales</a>.</p>
+      </div>
     </div>
 
     <div class="panel prop" role="group" aria-label="Opcional: idea para el nombre del aula">
@@ -227,8 +233,8 @@ th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)
 
     <div hidden><label for="sitio">No completar</label><input type="text" id="sitio" name="sitio" tabindex="-1" autocomplete="off"></div>
     <div class="send">
-      <p class="e" id="e-form" role="alert"></p>
-      <button class="btn" id="enviar" type="submit">Firmar la petición</button>
+      <p class="e" id="e-form" data-eform role="alert"></p>
+      <button class="btn" id="enviar" data-enviar type="submit">Firmar la petición</button>
       <p class="fine" style="margin:12px 0 0">Al firmar aceptás que usemos tus datos para esta petición, como explicamos en <a href="#privacidad">Tus datos personales</a>.</p>
     </div>
   </form>
@@ -299,6 +305,8 @@ const conCarrera = () => !$("carreraBox").hidden;
 const conOtra = () => conCarrera() && !$("otraBox").hidden;
 form.addEventListener("change", ajustar);
 
+const avisoForm = t => document.querySelectorAll("[data-eform]").forEach(n => n.textContent = t);
+const bloquear = b => document.querySelectorAll("[data-enviar]").forEach(n => n.disabled = b);
 function err(id, msg) {
   $("e-" + id).textContent = msg || "";
   const n = $(id); if (n) n.setAttribute("aria-invalid", msg ? "true" : "false");
@@ -313,14 +321,14 @@ const reglas = {
   correo: () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("correo").value.trim()) ? "" : "Escribí un correo válido, como nombre@ejemplo.com.",
   firma: () => $("firma").checked ? "" : "Marcá esta casilla para firmar."
 };
-form.addEventListener("input", e => { $("e-form").textContent = ""; const n = e.target.name; if (reglas[n] && $("e-" + n).textContent) err(n, reglas[n]()); });
+form.addEventListener("input", e => { avisoForm(""); const n = e.target.name; if (reglas[n] && $("e-" + n).textContent) err(n, reglas[n]()); });
 
 form.addEventListener("submit", async e => {
   e.preventDefault();
-  $("e-form").textContent = "";
+  avisoForm("");
   const malos = Object.keys(reglas).filter(k => !err(k, reglas[k]()));
   if (malos.length) {
-    $("e-form").textContent = malos.length === 1 ? "Falta corregir un dato." : "Faltan corregir " + malos.length + " datos.";
+    avisoForm(malos.length === 1 ? "Falta corregir un dato." : "Falta corregir " + malos.length + " datos.");
     (malos[0] === "vinculo" ? form.vinculo[0] : $(malos[0])).focus();
     return;
   }
@@ -336,18 +344,18 @@ form.addEventListener("submit", async e => {
     contactoAporte: $("aporte").checked
   };
   let confirmar = false;
-  $("enviar").disabled = true;
+  bloquear(true);
   try {
     if (CONFIG.endpoint) {
       const r = await fetch(CONFIG.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(firma) });
       if (r.status === 422) {
         const c = (await r.json()).campos || [], k = c.find(x => reglas[x]);
         c.forEach(x => { if (reglas[x]) err(x, "Revisá este dato."); });
-        $("e-form").textContent = "Hay datos para corregir.";
+        avisoForm("Hay datos para corregir.");
         if (k) (k === "vinculo" ? form.vinculo[0] : $(k)).focus();
         return;
       }
-      if (r.status === 429) { $("e-form").textContent = "Hay muchas firmas seguidas desde esta conexión. Probá de nuevo en una hora."; return; }
+      if (r.status === 429) { avisoForm("Hay muchas firmas seguidas desde esta conexión. Probá de nuevo en una hora."); return; }
       if (!r.ok) throw new Error(r.status);
       confirmar = (await r.json()).confirmar;
     } else {
@@ -359,8 +367,8 @@ form.addEventListener("submit", async e => {
     $("okP").textContent = "Gracias, " + firma.nombre + ". " + (confirmar ? "Te mandamos un mensaje a " + firma.correo + " con un enlace para confirmar tu firma. Puede tardar un rato; revisá también el correo no deseado. " : "") + (firma.contactoAporte ? "También anotamos que querés que te contactemos si avanza la propuesta del nuevo nombre." : "Compartir la petición con otros ditellianos ayuda a que tenga más peso.");
     form.hidden = true; $("ok").hidden = false; $("ok").focus();
   } catch {
-    $("e-form").textContent = "No pudimos registrar tu firma. Tus datos siguen en el formulario: probá de nuevo en unos minutos.";
-  } finally { $("enviar").disabled = false; }
+    avisoForm("No pudimos registrar tu firma. Tus datos siguen en el formulario: probá de nuevo en unos minutos.");
+  } finally { bloquear(false); }
 });
 $("otra").onclick = () => { form.reset(); ajustar(); form.hidden = false; $("ok").hidden = true; form.vinculo[0].focus(); };
 
