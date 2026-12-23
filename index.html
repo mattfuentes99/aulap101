@@ -56,9 +56,14 @@ section{padding:64px 0}
 .sign{background:var(--wash)}
 .sign .intro{max-width:42em;margin-bottom:32px}
 .sign h2{margin-bottom:12px}
-form{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+form{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:stretch}
 .panel{background:#fff;border:1px solid var(--line);border-radius:4px;padding:30px}
 .panel h3{margin-bottom:18px}
+.panel.firma{display:flex;flex-direction:column}
+.panel.firma .crece{flex:1;display:flex;flex-direction:column}
+.panel.firma .crece textarea{flex:1}
+.panel.firma .key{margin-bottom:0}
+.panel.prop .fine{margin-bottom:0}
 .panel.prop{border:2px dashed #8a8a8a}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .tag{background:#111;color:var(--amarillo);font-weight:700;font-size:15px;padding:4px 11px;border-radius:3px}
@@ -169,7 +174,7 @@ th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)
   </div>
 
   <form id="form" novalidate>
-    <div class="panel">
+    <div class="panel firma">
       <h3>Tu firma</h3>
       <fieldset id="vinculoSet">
         <legend>Vínculo con la Di Tella</legend>
@@ -193,13 +198,12 @@ th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)
         </select><p class="e" id="e-carrera"></p></div>
         <div class="f" id="otraBox" hidden><label class="l" for="otraCarrera">¿Cuál?</label><input type="text" id="otraCarrera" name="otraCarrera" maxlength="120" aria-describedby="e-otraCarrera"><p class="e" id="e-otraCarrera"></p></div>
       </div>
-      <div class="f" id="anioBox" hidden><label class="l" for="anio">Año de egreso <span class="opt">(opcional)</span></label><input type="number" id="anio" name="anio" min="1992" max="2026" inputmode="numeric" style="max-width:180px" aria-describedby="e-anio"><p class="e" id="e-anio"></p></div>
       <div class="row">
         <div class="f"><label class="l" for="nombre">Nombre</label><input type="text" id="nombre" name="nombre" autocomplete="given-name" maxlength="80" aria-describedby="e-nombre"><p class="e" id="e-nombre"></p></div>
         <div class="f"><label class="l" for="apellido">Apellido</label><input type="text" id="apellido" name="apellido" autocomplete="family-name" maxlength="80" aria-describedby="e-apellido"><p class="e" id="e-apellido"></p></div>
       </div>
       <div class="f"><label class="l" for="correo">Correo</label><input type="email" id="correo" name="correo" autocomplete="email" maxlength="160" aria-describedby="e-correo"><p class="e" id="e-correo"></p></div>
-      <div class="f"><label class="l" for="comentario">Por qué firmás <span class="opt">(opcional)</span></label><textarea id="comentario" name="comentario" maxlength="600"></textarea></div>
+      <div class="f crece"><label class="l" for="comentario">Por qué firmás <span class="opt">(opcional)</span></label><textarea id="comentario" name="comentario" maxlength="600"></textarea></div>
 
       <div class="key">
         <label class="c"><input type="checkbox" id="firma" name="firma" aria-describedby="e-firma"><span>Leí el texto completo, estoy de acuerdo y declaro que mis datos son verdaderos.</span></label>
@@ -287,11 +291,9 @@ function ajustar() {
   const v = form.vinculo.value;
   $("carreraBox").hidden = !(v === "Graduado/a" || v === "Estudiante");
   $("otraBox").hidden = $("carrera").value !== "otros";
-  $("anioBox").hidden = v !== "Graduado/a";
 }
 const conCarrera = () => !$("carreraBox").hidden;
 const conOtra = () => conCarrera() && !$("otraBox").hidden;
-const conAnio = () => !$("anioBox").hidden;
 form.addEventListener("change", ajustar);
 
 function err(id, msg) {
@@ -303,7 +305,6 @@ const reglas = {
   vinculo: () => form.vinculo.value ? "" : "Elegí tu vínculo con la Universidad.",
   carrera: () => !conCarrera() || $("carrera").value ? "" : "Elegí tu carrera o posgrado.",
   otraCarrera: () => !conOtra() || $("otraCarrera").value.trim() ? "" : "Escribí el nombre del programa.",
-  anio: () => !conAnio() || $("anio").validity.valid ? "" : "Escribí un año entre 1992 y 2026.",
   nombre: () => $("nombre").value.trim() ? "" : "Escribí tu nombre.",
   apellido: () => $("apellido").value.trim() ? "" : "Escribí tu apellido.",
   correo: () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("correo").value.trim()) ? "" : "Escribí un correo válido, como nombre@ejemplo.com.",
@@ -326,7 +327,6 @@ form.addEventListener("submit", async e => {
     nombre: $("nombre").value.trim(), apellido: $("apellido").value.trim(),
     correo: $("correo").value.trim().toLowerCase(),
     carrera: !conCarrera() ? "" : conOtra() ? "Otros: " + $("otraCarrera").value.trim() : $("carrera").value,
-    anio: conAnio() ? $("anio").value : "",
     comentario: $("comentario").value.trim(),
     sitio: $("sitio").value,
     firma: true, versionTexto: "2026-12-23",
@@ -375,7 +375,7 @@ $("verFirmas").onclick = () => { panel(); $("dlg").showModal(); };
 $("cerrar").onclick = () => $("dlg").close();
 $("borrar").onclick = () => { guardar([]); panel(); };
 $("csv").onclick = () => {
-  const cols = ["fecha","vinculo","nombre","apellido","correo","carrera","anio","firma","contactoAporte","comentario","versionTexto"];
+  const cols = ["fecha","vinculo","nombre","apellido","correo","carrera","firma","contactoAporte","comentario","versionTexto"];
   const cel = v => { let s = v === true ? "Sí" : v === false ? "No" : String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
   const txt = "\ufeff" + [cols.join(","), ...leer().map(x => cols.map(c => cel(x[c])).join(","))].join("\r\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "text/csv" })); a.download = "firmas-aula-p101.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
