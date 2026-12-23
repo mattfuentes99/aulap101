@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Petición por el nombre del aula P101 | Iniciativa independiente de graduados</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/index.css">
 <style>
 :root{--ink:#111;--soft:#525252;--line:#d6d6d6;--bg:#fff;--wash:#f3f3f3;--board:#111;--amarillo:#ffd400;--err:#a3231b}
@@ -241,7 +243,6 @@ th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)
   </div>
   <div id="privacidad">
     <h2>Tus datos personales</h2>
-    <p>Responsable: <span data-cfg="responsable"></span>. Contacto: <span data-cfg="contacto"></span>.</p>
     <p>Usamos tus datos solo para verificar tu firma, presentar la petición e informarte sobre ella. Si marcaste la casilla de aportes, también para contactarte por esa propuesta. No los vendemos ni los cedemos para otros fines, y los borramos cuando la iniciativa termine. Se guardan en una base de datos privada en nuestro proveedor de alojamiento, Hostinger. Para frenar abusos guardamos por un día una huella de tu conexión, no tu dirección IP.</p>
     <p>Dar tus datos es voluntario, pero sin los obligatorios no podemos contar tu firma. Podés pedir en cualquier momento que te mostremos, corrijamos o eliminemos tus datos, o retirar tu firma antes de la presentación.</p>
   </div>
@@ -267,9 +268,7 @@ th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)
 const CONFIG = {
   endpoint: "https://portenopop.com/aulap101/firmar.php",
   /* Mientras sea true se ve el aviso de prueba. Pasar a false al lanzar. */
-  preparacion: true,
-  responsable: "[completar nombre]",
-  contacto: "[completar correo]"
+  preparacion: true
 };
 
 const $ = id => document.getElementById(id);
@@ -278,7 +277,6 @@ let memoria = [];
 const leer = () => { try { return JSON.parse(localStorage.getItem(KEY)) || memoria; } catch { return memoria; } };
 const guardar = l => { memoria = l; try { localStorage.setItem(KEY, JSON.stringify(l)); } catch {} };
 
-document.querySelectorAll("[data-cfg]").forEach(n => n.textContent = CONFIG[n.dataset.cfg]);
 if (CONFIG.endpoint) {
   $("verFirmas").hidden = true;
   $("demo").hidden = !CONFIG.preparacion;
