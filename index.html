@@ -119,7 +119,7 @@ th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)
 </head>
 <body>
 
-<div class="demo" id="demo"><div class="wrap">
+<div class="demo" id="demo" hidden><div class="wrap">
   <span><strong>Versión de prueba.</strong> Las firmas se guardan solo en este navegador y no llegan a nadie.</span>
   <button type="button" id="verFirmas">Ver firmas de prueba</button>
 </div></div>
@@ -272,7 +272,7 @@ th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)
 const CONFIG = {
   endpoint: "https://portenopop.com/aulap101/firmar.php",
   /* Mientras sea true se ve el aviso de prueba. Pasar a false al lanzar. */
-  preparacion: true
+  preparacion: false
 };
 
 const $ = id => document.getElementById(id);
@@ -281,6 +281,7 @@ let memoria = [];
 const leer = () => { try { return JSON.parse(localStorage.getItem(KEY)) || memoria; } catch { return memoria; } };
 const guardar = l => { memoria = l; try { localStorage.setItem(KEY, JSON.stringify(l)); } catch {} };
 
+if (!CONFIG.endpoint) $("demo").hidden = false;
 if (CONFIG.endpoint) {
   $("verFirmas").hidden = true;
   $("demo").hidden = !CONFIG.preparacion;
