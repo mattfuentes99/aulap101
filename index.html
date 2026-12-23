@@ -49,9 +49,12 @@ section{padding:64px 0}
 .letter ol{padding-left:22px;margin:0 0 16px}
 .letter li{margin-bottom:10px;padding-left:4px}
 .facts{border-top:6px solid var(--amarillo);padding-top:18px;font-size:16px;align-self:start}
-.facts dl{margin:14px 0 0}
-.facts dt{font-weight:700}
-.facts dd{margin:0 0 16px;color:var(--soft)}
+.facts .sub{margin:8px 0 14px;color:var(--soft)}
+.nota{display:block;border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:14px;color:var(--ink);text-decoration:none;line-height:1.4}
+.nota:hover{border-color:#111;background:#fffbe0}
+.nota strong,.nota span{display:block}
+.nota span{color:var(--soft);font-size:15px;margin-top:4px}
+.nota .ir{color:var(--ink);font-weight:600;text-decoration:underline;margin-top:10px}
 
 .sign{background:var(--wash)}
 .sign .intro{max-width:42em;margin-bottom:32px}
@@ -160,11 +163,9 @@ th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)
   </div>
   <aside class="facts">
     <h3>Los hechos</h3>
-    <dl>
-      <dt>1 de diciembre de 2001</dt><dd>Se firma el decreto 1570/2001. Rige desde el lunes 3.</dd>
-      <dt>19 y 20 de diciembre de 2001</dt><dd>Estado de sitio, protestas y represión. Mueren 39 personas. Renuncian Cavallo y el presidente De la Rúa.</dd>
-      <dt>9 de diciembre de 2026</dt><dd>Ceremonia de nominación del aula. Según la Universidad, la donó la Fundación Torcuato Di Tella y lo recaudado por el programa va al Fondo de Becas.</dd>
-    </dl>
+    <p class="sub">Lo que publicó la Universidad:</p>
+    <a class="nota" href="https://www.utdt.edu/novedades.php?id_novedad=6956" target="_blank" rel="noopener"><strong>Nueva Aula Domingo Felipe Cavallo</strong><span>Nota sobre la ceremonia, 10 de diciembre de 2026</span><span class="ir">Leer en utdt.edu</span></a>
+    <a class="nota" href="https://www.utdt.edu/ver_contenido.php?id_contenido=27595&amp;id_item_menu=26592" target="_blank" rel="noopener"><strong>Programa de Nominación de Aulas</strong><span>Página del aula P101, con la reseña de Cavallo</span><span class="ir">Leer en utdt.edu</span></a>
   </aside>
 </div></section>
 
