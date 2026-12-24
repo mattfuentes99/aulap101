@@ -36,6 +36,10 @@ mark{background:var(--amarillo);color:var(--ink);padding:.06em .25em;-webkit-box
 .hero h1{font-size:clamp(34px,5vw,54px);font-weight:750;letter-spacing:-.015em;margin-bottom:20px}
 .hero p{font-size:19px;max-width:34em}
 .btn{display:inline-block;background:#111;color:#fff;font:inherit;font-weight:700;padding:13px 24px;border:0;border-radius:3px;text-decoration:none;cursor:pointer}
+.duo{display:flex;gap:12px}
+.duo .btn{border:2px solid #111;text-align:center;white-space:nowrap}
+.duo .linea{background:transparent;color:#111}
+.duo .linea:hover{background:#111;color:var(--amarillo)}
 .plate{margin:0;background:#fff;color:var(--ink);border-radius:3px;box-shadow:0 10px 24px rgba(0,0,0,.2);overflow:hidden}
 .plate figcaption{padding:20px 24px 16px}
 .plate img{display:block;width:100%;height:auto}
@@ -119,7 +123,7 @@ th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)
 .top .corto{display:none}
 @media(max-width:860px){.top{padding:9px 0}.top .wrap{flex-wrap:nowrap;align-items:baseline;gap:12px;white-space:nowrap}.top strong,.top span{font-size:clamp(11px,3.4vw,14px)}.top .largo{display:none}.top .corto{display:inline}}
 @media(max-width:640px){.facts{display:none}}
-@media(max-width:480px){.seg{grid-template-columns:1fr}.seg span{min-height:48px}.row{grid-template-columns:1fr}.panel{padding:22px 18px}.wrap{padding:0 18px}}
+@media(max-width:480px){.duo{gap:10px}.duo .btn{padding:12px 10px;font-size:16px;flex:1 1 auto}.seg{grid-template-columns:1fr}.seg span{min-height:48px}.row{grid-template-columns:1fr}.panel{padding:22px 18px}.wrap{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -141,7 +145,7 @@ th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)
   <div>
     <h1>Pedimos que el aula P101 lleve otro nombre</h1>
     <p>Somos graduados, estudiantes y docentes de la Di Tella. Pedimos a la Universidad que <mark>retire la nominación «Domingo Felipe Cavallo»</mark> y que reconozca a quienes sufrieron la crisis de 2001.</p>
-    <a class="btn" href="#firmar">Firmar la petición</a>
+    <div class="duo"><a class="btn linea" href="#carta">Ver carta</a><a class="btn" href="#firmar">Firmar la petición</a></div>
   </div>
   <figure class="plate">
     <figcaption><span class="num">P101</span><small>Edificio Parque, primer piso</small></figcaption>
@@ -149,7 +153,7 @@ th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)
   </figure>
 </div></div>
 
-<section><div class="wrap letter">
+<section id="carta"><div class="wrap letter">
   <div class="text">
     <h2>A las autoridades de la Universidad Torcuato Di Tella</h2>
     <p>El 9 de diciembre de 2026 la Universidad nominó un aula de su nuevo Edificio Parque en honor a Domingo Felipe Cavallo. Quienes firmamos, integrantes de la comunidad ditelliana, queremos expresar nuestro desacuerdo con esa decisión y pedir que se revise.</p>
